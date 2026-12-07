@@ -8,7 +8,7 @@ load_dotenv()
 
 with sync_playwright() as playwright:
     # Launch a browser
-    browser = playwright.chromium.launch(headless=False, slow_mo=5000)
+    browser = playwright.chromium.launch(headless=True)
     context = browser.new_context()
 
     # Create a new page
