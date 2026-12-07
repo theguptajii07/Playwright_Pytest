@@ -5,10 +5,10 @@ pipeline {
         stage('Run Playwright Script') {
             steps {
                 sh '''
-                    docker run --rm --ipc=host \
-                      -v "$WORKSPACE":/app -w /app \
-                      microsoft.com \
-                      bash -c "pip install -r requirements.txt && python main.py"
+                    python3 -m venv venv
+                    . venv/bin/activate
+                    pip install -r requirements.txt
+                    python app.py
                 '''
             }
         }
