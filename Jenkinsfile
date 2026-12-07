@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    environment {
+        FA_EMAIL    = credentials('FA_EMAIL')
+        FA_PASSWORD = credentials('FA_PASSWORD')
+    }
+
     stages {
         stage('Run Playwright Script') {
             steps {
